@@ -1,0 +1,72 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "offerings",
+  "info": {
+    "singularName": "offering",
+    "pluralName": "offerings",
+    "displayName": "Offering"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "bookingType": {
+      "type": "enumeration",
+      "enum": ["SINGLE_DAY", "MULTIPLE_DAY", "E_KANIKA"]
+    },
+    "deity": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::deity.deity",
+      "inversedBy": "offerings"
+    },
+    "bookingItems": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::booking-item.booking-item",
+      "mappedBy": "offering"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "timeSlots": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::offering-time-slot.offering-time-slot",
+      "mappedBy": "offering"
+    },
+    "schedules": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::offering-schedule.offering-schedule",
+      "mappedBy": "offering"
+    }
+  }
+}

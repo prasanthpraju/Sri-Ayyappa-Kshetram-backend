@@ -1,0 +1,71 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "bookings",
+  "info": {
+    "singularName": "booking",
+    "pluralName": "bookings",
+    "displayName": "Booking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bookingNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "bookingDate": {
+      "type": "date",
+      "required": true
+    },
+    "bookingType": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "SINGLE_DAY",
+        "MULTIPLE_DAY"
+      ]
+    },
+    "bookingStatus": {
+      "type": "enumeration",
+      "required": true,
+      "default": "PENDING",
+      "enum": [
+        "PENDING",
+        "CONFIRMED",
+        "CANCELLED",
+        "COMPLETED"
+      ]
+    },
+    "totalAmount": {
+      "type": "decimal",
+      "required": true
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "bookings"
+    },
+    "customerName": {
+      "type": "string",
+      "required": true
+    },
+    "customerPhone": {
+      "type": "string",
+      "required": true
+    },
+    "endDate": {
+      "type": "date"
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::booking-item.booking-item",
+      "mappedBy": "booking"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+
+{
+  "kind": "collectionType",
+  "collectionName": "nakshatras",
+  "info": {
+    "singularName": "nakshatra",
+    "pluralName": "nakshatras",
+    "displayName": "Nakshatra"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "bookingItems": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::booking-item.booking-item",
+      "mappedBy": "nakshatra"
+    }
+  }
+}
